@@ -1,0 +1,29 @@
+name: PR Validation Workflow
+
+on:
+  pull_request:
+    branches: [ develop ]
+
+jobs:
+  build-and-lint:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Lint HTML
+        run: npx htmlhint "src/**/*.html"
+
+      - name: Lint CSS
+        run: npx stylelint "styles/**/*.css"
+
+      - name: Build website
+        run: echo "simulate build step"
